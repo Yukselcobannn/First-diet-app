@@ -1,11 +1,11 @@
-const CACHE_NAME = 'iyi-beslen-shell-v89';
+const CACHE_NAME = 'iyi-beslen-shell-v90';
 const APP_FILES = [
   './',
   './index.html',
   './nutrition-data.js?v=20261113.12',
   './gizlilik.html',
   './manifest.webmanifest',
-  './app.css?v=20261113.9',
+  './app.css?v=20261128.1',
   './app-enhancements.js?v=20261023.5',
   './app-features.js?v=20261113.4',
   './assets/recipes/greek-yogurt-berries.svg',
