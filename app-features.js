@@ -8,6 +8,7 @@
   const foodDB = app.foodDB;
   let pendingRecipeAddition = null;
   let pendingRecipeShopping = null;
+  let suggestedRecipeId = null;
   const recipes = [
     { id: 'yogurt-oats', name: 'Yoğurtlu yulaf ve muz', emoji: '🥣', image: 'assets/recipes/yogurt-oats.svg', type: 'kahvalti', minutes: 5, diet: 'vegetarian', allergens: ['dairy', 'nuts'], ingredients: [['oats', 40], ['plainYogurt', 150], ['banana', 60], ['almonds', 6]], steps: ['Yulafı yoğurda karıştır.', 'Muzu dilimleyip üzerine ekle; bademle tamamla.'] },
     { id: 'egg-toast', name: 'Domatesli yumurta ve tam buğday ekmeği', emoji: '🍳', image: 'assets/recipes/egg-toast.svg', type: 'kahvalti', minutes: 12, diet: 'vegetarian', allergens: ['egg', 'gluten'], ingredients: [['egg', 100], ['wholeWheatBread', 60], ['tomato', 80], ['oliveOil', 5]], steps: ['Domatesi az yağla tavada yumuşat.', 'Yumurtayı ekleyip pişir; ekmekle servis et.'] },
@@ -109,6 +110,7 @@
       <div class="card-head"><div><h3>Kolay tarifler</h3><span class="subtle">Çevrimdışı · yaklaşık değerler</span></div><span class="tag" id="recipeCount">24 tarif</span></div>
       <div class="recipe-controls"><input class="field" id="recipeSearch" type="search" placeholder="Tarif veya malzeme ara" aria-label="Tarif veya malzeme ara"><select class="field" id="recipeFilter" aria-label="Tarif türü"><option value="all">Tüm tarifler</option><option value="kahvalti">Kahvaltı</option><option value="ana">Ana öğün</option><option value="vegan">Bitkisel</option><option value="quick">15 dakika ve altı</option><option value="saved">Kaydettiklerim</option><option value="pantry">Evdekilerle tarifler</option></select></div>
       <form id="pantryForm" class="pantry-form"><label for="pantryInput">Evdeki malzemeler <span class="subtle">virgülle ayır</span></label><div><input class="field" id="pantryInput" maxlength="300" placeholder="Örn. nohut, domates, yoğurt"><button class="secondary" type="submit">Tarif bul</button></div><small>Yazdıklarından en az birini içeren tarifleri ve tarifte eksik kalan malzemeleri gösterir. Liste bu cihazda saklanır.</small></form>
+      <section class="recipe-decision" aria-labelledby="recipeDecisionTitle"><div class="recipe-decision-copy"><span class="eyebrow">Karar vermek kolay</span><h3 id="recipeDecisionTitle">Bugün ne pişirsem?</h3><p>Mevcut arama, filtre, evdeki malzemeler ve beslenme tercihine uyan tariflerden birini seçelim.</p><button class="primary" id="pickRecipeBtn" type="button">Bana tarif seç</button></div><div id="recipeSuggestion" class="recipe-suggestion" aria-live="polite" hidden></div></section>
       <div class="recipe-grid" id="recipeGrid"></div><p class="estimate">Porsiyon ve besin değerleri USDA FoodData Central genel verileriyle hesaplanan tahminlerdir. Tarif ayrıntısında veri sürümü; tüm malzemelerde veri varsa karbonhidrat ve yağ toplamı da gösterilir. Yağ, marka ve pişirme farkı değişiklik yaratır. Alerjen eşleşmesi çapraz bulaşmayı veya ürün etiketini doğrulamaz.</p>
     </section>
     <section class="card habit-week-card" data-app-view="progress"><div class="card-head"><div><h3>Yaşam notlarının özeti</h3><span class="subtle">Son 7 gün · yalnızca doldurulan alanlar</span></div></div><div class="habit-week-summary" id="habitWeekSummary"></div><p class="estimate">Bu kayıtlar kilo veya beslenme sonucu hakkında tek başına çıkarım yaptırmaz.</p></section>
@@ -168,14 +170,16 @@
     }).sort((a, b) => filter !== 'pantry' ? 0 : pantryMatches(b, pantry) - pantryMatches(a, pantry));
     $('#recipeCount').textContent = `${visible.length} tarif`;
     grid.replaceChildren();
+    $('#pickRecipeBtn').disabled = !visible.length;
     if (!visible.length) {
+      suggestedRecipeId = null; $('#recipeSuggestion').hidden = true;
       const empty = document.createElement('div'); empty.className = 'empty';
       empty.textContent = filter === 'pantry' && !pantry.length ? 'Önce evdeki malzemeleri yazıp “Tarif bul” düğmesine bas.' : state().profile && (state().profile.avoid || state().profile.diet !== 'none') ? 'Tercih ve kaçındığın gıdalara uygun tarif bulunamadı. Profil ayarlarını gözden geçirebilirsin.' : 'Eşleşen tarif bulunamadı.';
       grid.append(empty); return;
     }
     for (const recipe of visible) {
       const factor = portions[recipe.id] || 1, total = recipeTotal(recipe), card = document.createElement('article');
-      card.className = 'recipe-tile';
+      card.className = 'recipe-tile'; card.dataset.recipe = recipe.id;
       const ingredients = recipe.ingredients.map(([id, grams]) => `${foodFor(id)?.planName || foodFor(id)?.name || id} ${Math.round(grams * factor)} g`);
       const macroText = recipeMacroText(recipe, factor);
       const favorite = (state().savedRecipes || []).includes(recipe.id);
@@ -192,6 +196,31 @@
     grid.querySelectorAll('.recipe-add-meal').forEach(button => button.addEventListener('click', () => openRecipeMealConfirmation(button.dataset.recipe)));
     grid.querySelectorAll('.recipe-add-shopping').forEach(button => button.addEventListener('click', () => openRecipeShoppingConfirmation(button.dataset.recipe)));
     grid.querySelectorAll('.recipe-detail').forEach(button => button.addEventListener('click', () => showRecipeDetail(button.dataset.recipe)));
+  }
+
+  function renderRecipeSuggestion(id) {
+    const recipe = recipes.find(item => item.id === id), panel = $('#recipeSuggestion');
+    if (!recipe || !panel) return;
+    const factor = portions[recipe.id] || 1, total = recipeTotal(recipe);
+    const pantry = (state().pantryItems || []).map(normalize).filter(Boolean);
+    const present = recipe.ingredients.filter(([foodId]) => pantryHas(foodId, pantry)).map(([foodId]) => foodFor(foodId)?.planName || foodFor(foodId)?.name || foodId);
+    const missing = recipe.ingredients.filter(([foodId]) => !pantryHas(foodId, pantry)).map(([foodId]) => foodFor(foodId)?.planName || foodFor(foodId)?.name || foodId);
+    panel.hidden = false;
+    panel.innerHTML = `<div class="suggestion-top"><img src="./${recipe.image}" alt="" width="120" height="90"><div><span class="eyebrow">${recipe.minutes} dk · ${factor.toLocaleString('tr-TR')} porsiyon</span><h4>${esc(recipe.name)}</h4><p>Yaklaşık ${Math.round(total.kcal * factor)} kcal · ${(total.protein * factor).toFixed(1)} g protein</p></div></div>${pantry.length ? `<p class="suggestion-pantry"><b>Evde var:</b> ${esc(present.join(', ') || 'Eşleşen malzeme yok')}<br><b>Eksik olabilir:</b> ${esc(missing.join(', ') || 'Malzemeler tamam görünüyor')}</p>` : ''}<p class="suggestion-note">Seçim, şu anki tarif filtrelerine göre yapıldı. Besin değerleri tahminidir; alerji durumunda ürün etiketini ayrıca kontrol et.</p><div class="suggestion-actions"><button class="secondary" type="button" data-suggestion-again>Başka öner</button><button class="secondary" type="button" data-suggestion-detail>Tarifi aç</button><button class="primary" type="button" data-suggestion-meal>Öğüne ekle</button></div>`;
+    panel.querySelector('[data-suggestion-again]').addEventListener('click', chooseRecipeSuggestion);
+    panel.querySelector('[data-suggestion-detail]').addEventListener('click', () => showRecipeDetail(recipe.id));
+    panel.querySelector('[data-suggestion-meal]').addEventListener('click', () => openRecipeMealConfirmation(recipe.id));
+  }
+
+  function chooseRecipeSuggestion() {
+    const cards = [...$('#recipeGrid').querySelectorAll('.recipe-tile')];
+    const ids = cards.map(card => card.dataset.recipe).filter(id => recipes.some(recipe => recipe.id === id));
+    if (!ids.length) { app.toast('Bu filtrede önerilebilecek tarif bulunamadı.'); return; }
+    const alternatives = ids.filter(id => id !== suggestedRecipeId);
+    const pool = alternatives.length ? alternatives : ids;
+    if (ids.length === 1 && suggestedRecipeId) app.toast('Bu aramada tek uygun tarif var.');
+    suggestedRecipeId = pool[Math.floor(Math.random() * pool.length)];
+    renderRecipeSuggestion(suggestedRecipeId);
   }
 
   function showRecipeDetail(id) {
@@ -646,6 +675,7 @@
   window.addEventListener('iyibeslen:reset-theme', renderHomeFlow);
 
   $('#recipeSearch').addEventListener('input', renderRecipes);
+  $('#pickRecipeBtn').addEventListener('click', chooseRecipeSuggestion);
   $('#recipeFilter').addEventListener('change', renderRecipes);
   $('#pantryForm').addEventListener('submit', event => {
     event.preventDefault(); const data = state(), previous = [...(data.pantryItems || [])];
