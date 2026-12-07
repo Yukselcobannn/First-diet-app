@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iyi-beslen-shell-v98';
+const CACHE_NAME = 'iyi-beslen-shell-v99';
 const APP_FILES = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const APP_FILES = [
   './manifest.webmanifest',
   './app.css?v=20261128.5',
   './app-enhancements.js?v=20261023.5',
-  './app-features.js?v=20261207.1',
+  './app-features.js?v=20261207.2',
   './mobile-controls.js?v=20261128.2',
   './assets/recipes/greek-yogurt-berries.svg',
   './assets/recipes/salmon-sweet-potato.svg',
