@@ -1,13 +1,13 @@
-const CACHE_NAME = 'iyi-beslen-shell-v97';
+const CACHE_NAME = 'iyi-beslen-shell-v98';
 const APP_FILES = [
   './',
   './index.html',
-  './nutrition-data.js?v=20261128.2',
+  './nutrition-data.js?v=20261207.1',
   './gizlilik.html',
   './manifest.webmanifest',
   './app.css?v=20261128.5',
   './app-enhancements.js?v=20261023.5',
-  './app-features.js?v=20261128.2',
+  './app-features.js?v=20261207.1',
   './mobile-controls.js?v=20261128.2',
   './assets/recipes/greek-yogurt-berries.svg',
   './assets/recipes/salmon-sweet-potato.svg',
@@ -22,6 +22,11 @@ const APP_FILES = [
   './assets/recipes/spinach-egg-skillet.svg',
   './assets/recipes/tuna-potato-salad.svg',
   './assets/recipes/chickpea-avocado-bowl.svg',
+  './assets/recipes/salmon-rice-broccoli-bowl.svg',
+  './assets/recipes/turkey-bean-tomato-rice.svg',
+  './assets/recipes/chickpea-spinach-tomato-stew.svg',
+  './assets/recipes/egg-potato-yogurt-plate.svg',
+  './assets/recipes/feta-bean-pepper-salad.svg',
   './icons/icon-192.svg',
   './icons/icon-512.svg'
 ];
