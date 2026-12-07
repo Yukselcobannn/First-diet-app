@@ -11,7 +11,7 @@ Bu proje, geliştiren kişi ve kullanıcılar için temel kullanımda ücret ist
 | Çevrimdışı kullanım | Service Worker ile uygulama dosyaları ve yerel besin listesi önbelleğe alınır | İlk yükleme ve yeni sürümü alma için internet gerekir. Temel takip sonrasında bağlantısız çalışır. |
 | Kalori, protein, plan ve rapor | Uygulama içindeki JavaScript hesapları ve yerel besin tablosu | API çağrısı veya kullanım başına ücret yoktur. |
 | Yerel beslenme asistanı | Kullanıcı açıkça etkinleştirirse uygulamadaki kayıtları ve tarif listesini cihazda işleyen kural tabanlı yardımcı | Varsayılan olarak kapalıdır. Harici model, yapay zekâ API'si veya sohbet sunucusu yoktur. Sohbet geçmişi saklanmaz; izin kapatılabilir. |
-| Besin verisi | Uygulama içinde yer alan, USDA FoodData Central SR Legacy genel kayıtlarından seçilmiş küçük tablo | USDA'ya canlı arama yapılmaz; değerler yaklaşık ve sınırlı listedir. |
+| Besin verisi | USDA FoodData Central'dan çevrimdışı, seçilmiş 44 kayıt: 30 Foundation Foods (10/2026), 13 FNDDS (2021–2023; 10/2024) ve yalnızca tofu için 1 SR Legacy kaydı (son sürüm 04/2018). 24 tarif, bu listedeki verilerle yerelde hesaplanır. | USDA'ya canlı arama yapılmaz; değerler yaklaşık ve sınırlıdır. USDA verisi CC0 1.0 kamu malıdır; atıf uygulamada gösterilir. |
 | Yedekleme | Dosya doğrudan kullanıcının cihazına indirilir; şifreli seçenek Web Crypto ile cihazda çalışır | Bulut eşitleme yoktur. Kullanıcı dosyasını kendisi güvenli saklar. |
 | Hatırlatmalar | Tarayıcının yerel bildirim izni ve uygulama içi hatırlatmalar | Bildirim sunucusu veya ücretli gönderim hizmeti yoktur. Tarayıcı/işletim sistemi kısıtları olabilir. |
 
