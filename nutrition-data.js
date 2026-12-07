@@ -10,7 +10,7 @@ window.NUTRITION_DATASET = {
   publisher: 'USDA FoodData Central',
   dataType: 'Curated USDA FoodData Central subset',
   releases: ['Foundation Foods · October 2026', 'FNDDS 2021–2023 · October 2024', 'SR Legacy · final release April 2018'],
-  reviewedOn: '2026-11-28',
+  reviewedOn: '2026-12-07',
   license: 'CC0 1.0',
   units: 'kcal and protein grams per 100 g edible portion'
 };
