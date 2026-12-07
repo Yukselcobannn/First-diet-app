@@ -58,3 +58,20 @@ Kaynak kodu, GitHub kullanıcı adın ve commit geçmişi herkese görünür. Pr
 Tarayıcı verisini silmek veya uygulamayı kaldırmak yerel kayıtları silebilir. **Şifreli yedek indir** tüm profil, öğün, kilo, hedef ve sık kullanılan kayıtlarını AES-GCM ile korunan bir `.iyb` dosyasına aktarır; dosyayı başka telefonda **Şifreli yedeği geri yükle** ile açabilirsin. Parola yalnızca işlem sırasında cihazında kullanılır; uygulamaya kaydedilmez ve sunucuya gönderilmez. Parolayı unutursan dosya açılamaz; dosya ile parolayı ayrı ve güvenli sakla. **Şifresiz JSON yedek indir** seçeneği, dosyayı oluşturmadan önce açık onay ister; dosya şifrelenmez ve hassas kayıtlar içerebilir. Tercih edilen taşıma yöntemi **Şifreli yedek indir** seçeneğidir. Eski JSON yedeklerini geri yüklemek mümkün; mevcut kayıtlar değiştirilecekse önceki verilerin için JSON yedeği indirilmesinin şifresiz olduğu onay ekranında ayrıca belirtilir. Otomatik cihaz yedeği/senkronizasyonu yoktur. **Tüm verileri sil** uygulamanın bu tarayıcıdaki kayıtlarını ve görünüm tercihini siler; indirilmiş yedek dosyalarını ayrıca silmen gerekir.
 
 GitHub Pages ücretsiz, statik barındırmadır; bu proje GitHub Free'de public depo gerektirir. Bu nedenle herkese açık kaynak koduna özel kullanıcı verisi, parola veya yedek ekleme. Uygulamaya girilen kişisel kayıtlar depoya eklenmez.
+
+
+## Mağaza yayınına geçiş kapısı
+
+**Mevcut durum:** Ücretsiz GitHub Pages PWA olarak kullanılabilir; Google Play'e gönderilecek Android App Bundle hazırlanmadı ve mağaza başvurusu yapılmadı. Bu, bilinçli olarak bekletiliyor.
+
+Mağazaya geçmeden önce aşağıdaki maddelerin tamamı ayrıca gözden geçirilecek:
+
+- **Hesap sahibi ve ücret:** Google Play geliştirici hesabı açan kişi en az 18 yaşında olmalı; tam dağıtım için Google'ın açıkladığı tek seferlik 25 ABD doları kayıt ücreti vardır. Bu uygulama için sıfır maliyet şartı değişmedikçe Play Store'a geçilmeyecek. Hesap ve mağaza sahipliği reşit bir yayıncıyla ayrıca kararlaştırılmalı; yaş veya kimlik bilgileri yanlış gösterilmemeli. [Google Play Console kayıt koşulları](https://support.google.com/googleplay/android-developer/answer/6112435?hl=tr)
+- **Test:** Yeni kişisel geliştirici hesaplarında üretim erişiminden önce en az 12 kişinin 14 gün kesintisiz kapalı teste katılması gerekir. [Resmî test koşulları](https://support.google.com/googleplay/android-developer/answer/14151465?hl=tr)
+- **Sağlık uygulaması beyanı:** Sağlık uygulaması beyanı, veri güvenliği formu, içerik derecelendirmesi ve mağaza açıklaması doğru bilgilerle tamamlanmalı. [Google Play sağlık uygulamaları politikası](https://support.google.com/googleplay/android-developer/answer/16679511?hl=tr)
+- **Gizlilik ve sorumluluk:** Bu projedeki gizlilik sayfası teknik açıklamadır; resmî KVKK aydınlatma metni veya hukuki uygunluk garantisi değildir. Yayıncı kimliği, iletişim kanalı ve verilerin işlenme amacı netleştirilip Türkiye'de geçerli yükümlülükler için uygun hukuki inceleme alınmadan mağaza başvurusu yapılmamalı.
+- **Cihazda tutulan veriler:** Profil, öğün ve sağlıkla ilgili kayıtlar tarayıcı depolamasında tutuluyor ve uygulama tarafından beklerken şifrelenmiyor. Bu davranış mağaza sürümünden önce yeniden değerlendirilecek; şifreli yedek ile cihazdaki ana kayıtların korunması aynı şey değil. Veri güvenliği kararı ve açıklamalar buna göre tamamlanmalı.
+- **Android paketi ve cihaz doğrulaması:** Android paket kimliği, imza anahtarlarının güvenli saklanması, Android App Bundle, kurulum/güncelleme, çevrimdışı kullanım, farklı ekran boyutları, erişilebilirlik ve uygulama içi veri silme/geri yükleme akışları fiziksel cihazlarda gözden geçirilmeli.
+- **İçerik ve sağlık sınırları:** Yetişkin dışındaki kişiler için hedef kısıtları, sağlık uyarıları, besin kaynağı ve yaklaşık değer açıklamaları son kez incelenmeli; tıbbi tanı/tedavi veya kesin sonuç iddiası eklenmemeli.
+
+Herhangi bir ücretli adım, hesap açma, kimlik doğrulama, uygulama imzalama veya mağazaya gönderme işlemi bu notla otomatik olarak yetkilendirilmiş sayılmaz. Sıfır maliyet şartı korunacak; ücretli bir yol açılmayacak ve mağazaya başvuru ancak ayrıca kararlaştırıldığında yapılacak.
