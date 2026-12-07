@@ -1,14 +1,14 @@
-const CACHE_NAME = 'iyi-beslen-shell-v104';
+const CACHE_NAME = 'iyi-beslen-shell-v105';
 const APP_FILES = [
   './',
   './index.html',
-  './nutrition-data.js?v=20261207.3',
+  './nutrition-data.js?v=20261207.4',
   './gizlilik.html',
   './manifest.webmanifest',
-  './app.css?v=20261207.3',
-  './app-enhancements.js?v=20261207.3',
-  './app-features.js?v=20261207.3',
-  './mobile-controls.js?v=20261207.3',
+  './app.css?v=20261207.4',
+  './app-enhancements.js?v=20261207.4',
+  './app-features.js?v=20261207.4',
+  './mobile-controls.js?v=20261207.4',
   './assets/recipes/greek-yogurt-berries.svg',
   './assets/recipes/salmon-sweet-potato.svg',
   './assets/recipes/turkey-wholegrain-pasta.svg',
@@ -27,6 +27,12 @@ const APP_FILES = [
   './assets/recipes/chickpea-spinach-tomato-stew.svg',
   './assets/recipes/egg-potato-yogurt-plate.svg',
   './assets/recipes/feta-bean-pepper-salad.svg',
+  './assets/recipes/black-bean-rice.svg',
+  './assets/recipes/lentil-carrot-soup.svg',
+  './assets/recipes/chicken-potato-broccoli.svg',
+  './assets/recipes/peanut-banana-oats.svg',
+  './assets/recipes/spinach-feta-omelet.svg',
+  './assets/recipes/tofu-rice-bowl.svg',
   './icons/icon-192.svg',
   './icons/icon-512.svg'
 ];
