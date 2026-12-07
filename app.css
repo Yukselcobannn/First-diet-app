@@ -1419,3 +1419,17 @@ body[data-theme="dark"] .suggestion-pantry { background:#29372b; }
   .app > main, .app > main .grid, .app > main .card { min-width: 0; }
   .shopping-card { min-width: 0; }
 }
+
+
+/* Constrain secondary screens to the available viewport on medium desktop widths. */
+@media (min-width: 601px) {
+  .app { inline-size: 100%; max-inline-size: 100vw; }
+  .app > main { width: 100%; max-width: 100%; min-width: 0; }
+  body[data-app-screen="shopping"] .grid,
+  body[data-app-screen="notifications"] .grid,
+  body[data-app-screen="settings"] .grid,
+  body[data-app-screen="privacy"] .grid,
+  body[data-app-screen="help"] .grid,
+  body[data-app-screen="assistant"] .grid,
+  body[data-app-screen="welcome"] .grid { grid-template-columns: minmax(0, 1fr); }
+}
