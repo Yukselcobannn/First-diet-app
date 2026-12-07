@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iyi-beslen-shell-v111';
+const CACHE_NAME = 'iyi-beslen-shell-v112';
 const APP_FILES = [
   './',
   './index.html',
