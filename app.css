@@ -1387,3 +1387,27 @@ button:not(.icon-btn):not(.recipe-favorite) { min-height:42px; }
   .recipe-actions button { white-space:normal; }
 }
 @media(prefers-reduced-motion:reduce) { .recipe-photo { transition:none; } }
+
+.recipe-decision { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin:14px 0; padding:17px; border:1px solid #dfe9dc; border-radius:18px; background:linear-gradient(135deg,#f1f6ea 0%,#fff7e9 100%); }
+.recipe-decision-copy h3 { margin:4px 0 5px; color:var(--ink); font-size:17px; }
+.recipe-decision-copy p { margin:0 0 12px; color:var(--muted); font-size:12px; line-height:1.55; }
+.recipe-decision-copy .primary { min-height:46px; width:100%; }
+.recipe-suggestion[hidden] { display:none; }
+.recipe-suggestion { padding:12px; border:1px solid #e7e9dd; border-radius:14px; background:rgba(255,255,255,.84); }
+.suggestion-top { display:grid; grid-template-columns:96px minmax(0,1fr); gap:11px; align-items:center; }
+.suggestion-top img { width:96px; aspect-ratio:4/3; object-fit:cover; border-radius:11px; background:#f1eddf; }
+.suggestion-top h4 { margin:3px 0; color:var(--ink); font-size:14px; line-height:1.35; }
+.suggestion-top p,.suggestion-note,.suggestion-pantry { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+.suggestion-pantry { margin-top:11px; padding:9px; border-radius:10px; background:#f5f7f2; overflow-wrap:anywhere; }
+.suggestion-actions { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:11px; }
+.suggestion-actions button { min-height:42px; }
+.suggestion-actions button:last-child { grid-column:1/-1; }
+.suggestion-note { margin-top:9px; }
+body[data-theme="dark"] .recipe-decision { border-color:#39473a; background:linear-gradient(135deg,#26352a,#383126); }
+body[data-theme="dark"] .recipe-suggestion { border-color:#3f493d; background:#202a22; }
+body[data-theme="dark"] .suggestion-pantry { background:#29372b; }
+@media (min-width:720px) {
+  .recipe-decision { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center; }
+  .suggestion-actions { grid-template-columns:repeat(3,1fr); }
+  .suggestion-actions button:last-child { grid-column:auto; }
+}
