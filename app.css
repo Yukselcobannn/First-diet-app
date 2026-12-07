@@ -1433,3 +1433,14 @@ body[data-theme="dark"] .suggestion-pantry { background:#29372b; }
   body[data-app-screen="assistant"] .grid,
   body[data-app-screen="welcome"] .grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Pin the desktop shell to the viewport so secondary-screen cards cannot push it wider. */
+@media (min-width: 901px) {
+  .app {
+    width: 100vw;
+    max-width: 100vw;
+    grid-template-columns: 230px minmax(0, calc(100vw - 230px));
+  }
+  .app > main { width: 100%; max-width: 100%; min-width: 0; }
+}
