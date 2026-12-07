@@ -1,14 +1,14 @@
-const CACHE_NAME = 'iyi-beslen-shell-v105';
+const CACHE_NAME = 'iyi-beslen-shell-v106';
 const APP_FILES = [
   './',
   './index.html',
-  './nutrition-data.js?v=20261207.4',
+  './nutrition-data.js?v=20261207.5',
   './gizlilik.html',
   './manifest.webmanifest',
-  './app.css?v=20261207.4',
-  './app-enhancements.js?v=20261207.4',
-  './app-features.js?v=20261207.4',
-  './mobile-controls.js?v=20261207.4',
+  './app.css?v=20261207.5',
+  './app-enhancements.js?v=20261207.5',
+  './app-features.js?v=20261207.5',
+  './mobile-controls.js?v=20261207.5',
   './assets/recipes/greek-yogurt-berries.svg',
   './assets/recipes/salmon-sweet-potato.svg',
   './assets/recipes/turkey-wholegrain-pasta.svg',
