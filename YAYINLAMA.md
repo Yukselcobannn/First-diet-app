@@ -17,13 +17,13 @@ Kullanılan tek yayın hizmeti GitHub Pages'tir. GitHub Free'de public depolar i
 - **Android:** Bağlantıyı Chrome'da aç. Uygulama yükleme düğmesi görünürse ona dokun; görünmezse `⋮ → Ana ekrana ekle` veya `Uygulamayı yükle` seç.
 - **iPhone:** Bağlantıyı Safari'de aç, `Paylaş → Ana Ekrana Ekle` seç.
 
-İlk açılışta profilini oluştur. Sonra ana ekrana eklenen simgeden tam ekran uygulama gibi açabilirsin.
+Uygulamanın kişiselleştirilmiş enerji/protein hedefleri 18 yaş ve üzeri yetişkinler içindir; çocuk ve ergenler için kilo verme hedefi üretmek üzere tasarlanmamıştır. İlk açılışta profilini oluştur. Sonra ana ekrana eklenen simgeden tam ekran uygulama gibi açabilirsin.
 
 ## Uygulamadaki bölümler
 
 - **Bugün:** Günlük kalori/protein hedefi, öğün günlüğü, su ve isteğe bağlı uyku, hareket, açlık hissi ve ruh hâli notları.
 - **Plan:** Günlük veya 7 günlük örnek menü, su takibi ve düzenlenebilir alışveriş listesi.
-- **Tarifler:** Arama, beslenme tercihine göre filtreleme, kaydetme, porsiyon ölçekleme ve tarifi öğünlere ya da alışveriş listene ekleme.
+- **Tarifler:** 24 yerel tarifte arama, beslenme tercihine göre filtreleme, kaydetme, porsiyon ölçekleme ve tarifi öğünlere ya da alışveriş listene ekleme.
 - **İlerleme:** Kalori/protein grafikleri, haftalık değerlendirme, kilo kayıtları ve seçtiğin yaşam notlarının özeti.
 - **Profil:** Kişisel bilgiler, hedef formülü, yedekleme ve gizlilik ayarları.
 
@@ -42,10 +42,12 @@ Hesaplamalar ve besin değerleri tahminidir; uygulama tıbbi öneri vermez. Sağ
 
 ## Hesapların dayanağı
 
-Öğünlerdeki çevrimdışı gıda listesi USDA FoodData Central SR Legacy genel kayıtlarından seçilmiştir; uygulama USDA’ya arama isteği göndermez. Besin yoğunluğu 100 g içindir; adet, bardak ve dilim miktarları yaklaşık porsiyon varsayımlarıdır. Miktarı yiyecek adından önce veya sonra, birimiyle yazabilirsin (ör. “2 yumurta” ya da “yumurta 2 adet”, “tavuk göğsü 150 g ızgara”). Ambalaj etiketi ve tartılmış gram miktarı varsa onları kullan. Pişmiş kayıtlar için pişme durumunu belirt; çiğ ve pişmiş ağırlıklar aynı değildir. Pilav, çorba, yağ/sos eklenmiş veya içeriği belirsiz tarifler tek bir genel kayıtla güvenilir hesaplanamayacağı için otomatik toplamın dışında tutulur. Günlük ve haftalık örnek planlar da malzemeleri gramlarıyla bu aynı tablodan hesaplar; öğün türleri örnektir ve ürün/marka farkı nedeniyle toplamlar yaklaşık kalır.
+Besin ve sağlık kaynakları 7 Aralık 2026’da gözden geçirilmiştir. USDA indirme sayfasında bu tarih itibarıyla Foundation Foods Ekim 2026 ve FNDDS 2021–2023 (Ekim 2024 yayımı) en yeni ilgili sürümlerdir. Bu uygulamanın proje dosyaları sade HTML, CSS ve JavaScript’tir; dış JavaScript kitaplığı veya ücretli API bağımlılığı yoktur.
+
+Öğünlerdeki çevrimdışı gıda listesi, 7 Aralık 2026’da kontrol edilen son USDA indirmelerinden seçilmiştir: 30 Foundation Foods (Ekim 2026), 13 FNDDS 2021–2023 kaydı (Ekim 2024 yayımı) ve güncel veride birebir karşılığı bulunmayan tofu için 1 SR Legacy kaydı (Nisan 2018 son sürüm). Her kaydın veri türü ve sürümü öğün ayrıntısında belirtilir. USDA FoodData Central’a canlı arama isteği gönderilmez. Besin yoğunluğu 100 g içindir; adet, bardak ve dilim miktarları yaklaşık porsiyon varsayımlarıdır. Miktarı yiyecek adından önce veya sonra, birimiyle yazabilirsin (ör. “2 yumurta” ya da “yumurta 2 adet”, “tavuk göğsü 150 g ızgara”). Ambalaj etiketi ve tartılmış gram miktarı varsa onları kullan. Pişmiş kayıtlar için pişme durumunu belirt; çiğ ve pişmiş ağırlıklar aynı değildir. Pilav, çorba, yağ/sos eklenmiş veya içeriği belirsiz tarifler tek bir genel kayıtla güvenilir hesaplanamayacağı için otomatik toplamın dışında tutulur. Günlük ve haftalık örnek planlar da malzemeleri gramlarıyla bu aynı tablodan hesaplar; öğün türleri örnektir ve ürün/marka farkı nedeniyle toplamlar yaklaşık kalır.
 Besin listesinden doğrudan seçimde kullanıcı gram miktarını girer; sistem aynı 100 g değerini bu miktarla orantılar ve onay ekranı gösterir. Kaynağı ve gıdanın pişme hâlini kayıtta açık tutar. USDA verisiyle hesaplanan öğün kartlarında kaynak adı, USDA FoodData Central aramasına bağlantı verir; değer uygulamadaki çevrimdışı tablodan hesaplanır ve kişisel kayıt USDA'ya gönderilmez. Liste sınırlıdır; gıda bulunmuyorsa ürün etiketindeki kalori ve protein değerlerini elle girmek gerekir.
 
-Dinlenme enerjisi Mifflin–St Jeor denklemiyle; günlük enerji seçilen hareket katsayısıyla tahmin edilir. Yetişkin protein temel referansı 0,83 g/kg, egzersiz yapan yetişkinler için isteğe bağlı seçenekler 1,4–2,0 g/kg’dır. Formül, kaynak ve varsayımlar uygulamadaki **Nasıl hesaplandı?** ve **Gizlilik ve uygulama bilgisi** alanlarında açıklanır.
+Dinlenme enerjisi Mifflin–St Jeor denklemiyle; günlük enerji seçilen hareket katsayısıyla tahmin edilir. Yetişkin EFSA nüfus referansı 0,83 g/kg’dır. Uygulamada ayrıca 2025–2030 ABD rehberine göre kilo azaltma bağlamında 1,2–1,6 g/kg, düzenli egzersiz bağlamında 1,4–2,0 g/kg ve direnç egzersizi bağlamında 1,6–2,2 g/kg aralıkları seçilebilir. Bu aralıklar tıbbi öneri değildir; sağlık durumu ve kişisel ihtiyaçlar için uzmana danış. Uygulama 18 yaş altına kişiselleştirilmiş kilo hedefi sunmaz. Formül, kaynak ve varsayımlar uygulamadaki **Nasıl hesaplandı?** ve **Gizlilik ve uygulama bilgisi** alanlarında açıklanır.
 
 Uygulama kabuğu ve USDA genel besin listesinin yerel alt kümesi çevrimdışı kullanım için önbelleğe alınır. İlk açılış ve kurulum için internet gerekir. Yeni sürüm yayımlandığında ekranda **Şimdi güncelle** bildirimi görünür; güncelleme seçildiğinde uygulama yenilenir, bu cihazdaki kayıtların korunur.
 
