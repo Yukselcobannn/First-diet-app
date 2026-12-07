@@ -1411,3 +1411,11 @@ body[data-theme="dark"] .suggestion-pantry { background:#29372b; }
   .suggestion-actions { grid-template-columns:repeat(3,1fr); }
   .suggestion-actions button:last-child { grid-column:auto; }
 }
+
+
+/* Keep the main content track shrinkable on medium desktop widths. */
+@media (min-width: 901px) {
+  .app { grid-template-columns: 230px minmax(0, 1fr); }
+  .app > main, .app > main .grid, .app > main .card { min-width: 0; }
+  .shopping-card { min-width: 0; }
+}
