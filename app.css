@@ -1470,3 +1470,11 @@ body[data-theme="dark"] .suggestion-pantry { background:#29372b; }
     max-width: min(790px, calc(100vw - 160px));
   }
 }
+
+
+@media (min-width: 901px) {
+  body[data-app-screen="shopping"] .shopping-card {
+    width: min(790px, calc(100vw - 400px));
+    max-width: min(790px, calc(100vw - 400px));
+  }
+}
