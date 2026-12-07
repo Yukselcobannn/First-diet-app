@@ -27,6 +27,9 @@
     const nav = document.querySelector('.mobile-nav');
     if (!nav || nav.dataset.controlsBound === 'true') return;
     nav.dataset.controlsBound = 'true';
+    // index.html already creates mobile navigation with the full screen and back-button state.
+    // Keep those controls instead of replacing them with a second, out-of-sync handler.
+    if (nav.querySelector('[data-app-nav]')) return;
     nav.replaceChildren();
     Object.entries(labels).forEach(([screen, label]) => {
       const button = document.createElement('button');
