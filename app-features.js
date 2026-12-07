@@ -171,6 +171,7 @@
     $('#recipeCount').textContent = `${visible.length} tarif`;
     grid.replaceChildren();
     $('#pickRecipeBtn').disabled = !visible.length;
+    if (suggestedRecipeId && !visible.some(recipe => recipe.id === suggestedRecipeId)) { suggestedRecipeId = null; $('#recipeSuggestion').hidden = true; }
     if (!visible.length) {
       suggestedRecipeId = null; $('#recipeSuggestion').hidden = true;
       const empty = document.createElement('div'); empty.className = 'empty';
